@@ -1,0 +1,1 @@
+ultrakill has big restart bugs, this fixes it
