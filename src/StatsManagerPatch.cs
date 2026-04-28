@@ -3,14 +3,16 @@ using System.Reflection.Emit;
 using System.Collections.Generic;
 using HarmonyLib;
 using System;
+using System.ComponentModel;
 
 
 namespace RestartOverdose;
 
-
+[Description("<<  <<  << << << | >>  >>  >> >> >>")]
 [HarmonyPatch(typeof(StatsManager))]
 public static class StatsManagerPatch
 {
+    [Description("<< <<  <<  << << << | >> >>  >>  >> >> >>")]
     [HarmonyTranspiler]
     [HarmonyPatch(nameof(StatsManager.Restart))]
     public static IEnumerable<CodeInstruction> RestartTranspiler(IEnumerable<CodeInstruction> instructions, ILGenerator il)
@@ -21,9 +23,9 @@ public static class StatsManagerPatch
             new M() 
             << OpCodes.Ldarg_0
             << (OpCodes.Ldfld, AccessTools.Field(typeof(StatsManager), nameof(StatsManager.currentCheckPoint)))
-            << OpCodes.Ldnull
-            << OpCodes.Call
-            << (i => i.opcode == OpCodes.Brfalse_S || i.opcode == OpCodes.Brfalse)
+            >> OpCodes.Ldnull
+            >> OpCodes.Call
+            >> (i => i.opcode == OpCodes.Brfalse_S || i.opcode == OpCodes.Brfalse)
         );
 
         matcher.Advance(4);

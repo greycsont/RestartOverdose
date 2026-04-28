@@ -6,7 +6,7 @@ using HarmonyLib;
 
 namespace RestartOverdose;
 
-[Description("能写出这种傻逼东西的真不是人吧")]
+[Description("Where's S?")]
 public class M
 {
     private readonly List<CodeMatch> _list = new();
